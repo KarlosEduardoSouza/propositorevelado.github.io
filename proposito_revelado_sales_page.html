@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7 Dias Para Ouvir a Voz de Deus</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #F0D080;
+    --gold-dim: #8A6E2F;
+    --dark: #080A0E;
+    --dark2: #0E1118;
+    --dark3: #141820;
+    --dark4: #1C2230;
+    --text: #E8E4DC;
+    --text-muted: #8A8880;
+    --text-dim: #5A5856;
+    --white: #FDFAF4;
+    --cream: #F5EDD8;
+    --radius: 12px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+  .serif { font-family: 'Playfair Display', serif; }
+
+  /* ---- NOISE OVERLAY ---- */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px 60px;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, #1a1400 0%, var(--dark) 70%);
+  }
+  .hero-rays {
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 270deg at 50% -10%, transparent 75deg, rgba(201,168,76,0.06) 90deg, transparent 105deg, transparent 255deg, rgba(201,168,76,0.04) 270deg, transparent 285deg);
+    animation: rotateRays 30s linear infinite;
+  }
+  @keyframes rotateRays { to { transform: rotate(360deg); } }
+  .hero-glow {
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.6;transform:translateX(-50%) scale(1)} 50%{opacity:1;transform:translateX(-50%) scale(1.08)} }
+  
+  .hero-content { position: relative; z-index: 2; max-width: 820px; }
+  .badge {
+    display: inline-block;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 20px;
+    border-radius: 100px;
+    margin-bottom: 32px;
+    background: rgba(201,168,76,0.06);
+    animation: fadeDown 0.8s ease both;
+  }
+  @keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.12;
+    color: var(--white);
+    margin-bottom: 12px;
+    animation: fadeUp 0.9s 0.1s ease both;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+  .hero-sub {
+    font-size: clamp(1rem, 2.2vw, 1.2rem);
+    color: var(--text-muted);
+    max-width: 580px;
+    margin: 0 auto 48px;
+    animation: fadeUp 0.9s 0.25s ease both;
+  }
+  .hero-sub strong { color: var(--cream); font-weight: 500; }
+
+  /* ---- CTA BUTTON ---- */
+  .btn-cta {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--gold), #B8873A);
+    color: #0A0800;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    padding: 18px 48px;
+    border-radius: 100px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 40px rgba(201,168,76,0.3), 0 4px 20px rgba(0,0,0,0.4);
+    animation: fadeUp 0.9s 0.4s ease both;
+  }
+  .btn-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .btn-cta:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 60px rgba(201,168,76,0.5), 0 8px 32px rgba(0,0,0,0.5); }
+  .btn-cta:hover::before { opacity: 1; }
+  .btn-cta:active { transform: scale(0.98); }
+  .btn-small-note {
+    display: block;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text-dim);
+    animation: fadeUp 0.9s 0.5s ease both;
+  }
+
+  /* ---- SECTION BASE ---- */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 80px 20px;
+  }
+  .container { max-width: 780px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: block;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 20px;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 28px 0;
+  }
+
+  /* ---- DOR ---- */
+  #dor { background: var(--dark2); }
+  #dor::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 80% 50%, rgba(201,168,76,0.04), transparent);
+  }
+  .dor-list { list-style: none; margin-top: 32px; }
+  .dor-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .dor-item.visible { opacity: 1; transform: translateX(0); }
+  .dor-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    margin-top: 10px;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px var(--gold);
+  }
+  .dor-text { font-size: 1.05rem; color: var(--text); line-height: 1.6; }
+  .dor-text strong { color: var(--cream); }
+
+  /* ---- STORY ---- */
+  #story { text-align: center; }
+  #story::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(201,168,76,0.05), transparent);
+  }
+  .verse {
+    border-left: 2px solid var(--gold-dim);
+    padding: 20px 24px;
+    margin: 32px 0;
+    text-align: left;
+    background: rgba(201,168,76,0.04);
+    border-radius: 0 8px 8px 0;
+  }
+  .verse p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; color: var(--cream); }
+  .verse cite { font-size: 12px; color: var(--gold-dim); margin-top: 8px; display: block; font-style: normal; letter-spacing: 1px; }
+  .story-p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.85; margin-bottom: 20px; text-align: left; }
+  .story-p strong { color: var(--cream); }
+
+  /* ---- PRODUTO ---- */
+  #produto { background: var(--dark2); }
+  .produto-card {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 20px;
+    padding: 48px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .produto-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: 50%; transform: translateX(-50%);
+    width: 40%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .produto-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 28px;
+  }
+
+  /* ---- 7 DIAS ---- */
+  #dias { }
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .day-card {
+    background: var(--dark3);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 24px 20px;
+    transition: border-color 0.3s, transform 0.3s;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease, border-color 0.3s;
+  }
+  .day-card.visible { opacity: 1; transform: translateY(0); }
+  .day-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px) !important; }
+  .day-num {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+  .day-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* ---- PARA QUEM ---- */
+  #paraquem { background: var(--dark2); }
+  .check-list { list-style: none; margin-top: 28px; }
+  .check-item {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    font-size: 1rem;
+    color: var(--text);
+  }
+  .check-icon { color: var(--gold); font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+  .x-icon { color: #664444; font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+
+  /* ---- URGÊNCIA ---- */
+  #urgencia {
+    text-align: center;
+    background: var(--dark3);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .timer-box {
+    display: inline-flex;
+    gap: 8px;
+    margin: 28px auto;
+    align-items: center;
+  }
+  .timer-unit {
+    background: var(--dark4);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 10px;
+    padding: 16px 20px;
+    text-align: center;
+    min-width: 72px;
+  }
+  .timer-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+  .timer-label { font-size: 10px; color: var(--text-dim); letter-spacing: 1px; margin-top: 4px; display: block; }
+  .timer-sep { font-size: 1.5rem; color: var(--gold-dim); margin-top: -8px; }
+
+  /* ---- OFERTA ---- */
+  #oferta { text-align: center; }
+  .price-old { font-size: 1rem; color: var(--text-dim); text-decoration: line-through; margin-bottom: 8px; }
+  .price-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+  }
+  .price-main sup { font-size: 1.5rem; vertical-align: super; color: var(--gold); }
+  .price-note { font-size: 0.9rem; color: var(--text-muted); margin-top: 8px; }
+  .bonus-list { margin-top: 28px; text-align: left; }
+  .bonus-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .bonus-badge {
+    background: rgba(201,168,76,0.12);
+    border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .bonus-text strong { color: var(--cream); display: block; margin-bottom: 2px; }
+  .bonus-text span { font-size: 0.85rem; color: var(--text-muted); }
+
+  /* ---- GARANTIA ---- */
+  #garantia { background: var(--dark2); text-align: center; }
+  .garantia-box {
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 540px;
+    margin: 0 auto;
+    background: rgba(201,168,76,0.03);
+  }
+  .garantia-icon { font-size: 48px; margin-bottom: 20px; display: block; }
+
+  /* ---- FAQ ---- */
+  #faq { }
+  .faq-item {
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding: 0;
+    overflow: hidden;
+  }
+  .faq-q {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: left;
+    padding: 22px 0;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    transition: color 0.2s;
+  }
+  .faq-q:hover { color: var(--gold); }
+  .faq-arrow { font-size: 18px; color: var(--gold-dim); transition: transform 0.3s; flex-shrink: 0; }
+  .faq-a {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s ease;
+  }
+  .faq-item.open .faq-a { max-height: 300px; padding-bottom: 20px; }
+  .faq-item.open .faq-arrow { transform: rotate(180deg); }
+
+  /* ---- CTA FINAL ---- */
+  #ctafinal {
+    text-align: center;
+    background: var(--dark2);
+    position: relative;
+    overflow: hidden;
+  }
+  #ctafinal::before {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+  .stars {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 8px;
+    font-size: 18px;
+  }
+
+  /* ---- SCROLL REVEAL ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ---- STICKY CTA ---- */
+  .sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(8,10,14,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    z-index: 100;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+  }
+  .sticky-bar.show { transform: translateY(0); }
+  .sticky-text { font-size: 0.9rem; color: var(--text-muted); }
+  .sticky-text strong { color: var(--cream); display: block; }
+  .btn-sticky {
+    background: linear-gradient(135deg, var(--gold), #B8873A);
+    color: #0A0800;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 12px 28px;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 0.2s;
+  }
+  .btn-sticky:hover { transform: scale(1.04); }
+
+  @media (max-width: 600px) {
+    section { padding: 60px 16px; }
+    .produto-card { padding: 32px 20px; }
+    .garantia-box { padding: 28px 20px; }
+    .days-grid { grid-template-columns: 1fr; }
+    .sticky-text { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rays"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <span class="badge">✦ Desafio Espiritual de 7 Dias ✦</span>
+    <h1 class="hero-h1">
+      Você ora, pede direção,
+      <em>e sente que o silêncio responde.</em>
+    </h1>
+    <p class="hero-sub">
+      E se em <strong>7 dias</strong> você aprendesse a ouvir com clareza o que Deus quer para a sua vida — sem precisar de anos de estudo bíblico?
+    </p>
+    <a href="#oferta" class="btn-cta">Quero ouvir a voz de Deus agora →</a>
+    <span class="btn-small-note">🔒 Acesso imediato · Garantia de 7 dias · Sem risco</span>
+  </div>
+</section>
+
+<!-- DOR -->
+<section id="dor">
+  <div class="container">
+    <span class="section-label reveal">Você se identifica com isso?</span>
+    <h2 class="section-title reveal">Talvez você esteja <em>exatamente aqui</em> agora.</h2>
+    <div class="divider reveal"></div>
+    <ul class="dor-list">
+      <li class="dor-item">
+        <div class="dor-dot"></div>
+        <p class="dor-text">Você ora todos os dias, mas <strong>não sente que a oração chega a lugar nenhum.</strong> É como falar com o teto.</p>
+      </li>
+      <li class="dor-item">
+        <div class="dor-dot"></div>
+        <p class="dor-text">Você olha para a sua vida e pensa: <strong>"Será que eu estou no caminho certo?"</strong> A dúvida não vai embora.</p>
+      </li>
+      <li class="dor-item">
+        <div class="dor-dot"></div>
+        <p class="dor-text">A ansiedade chegou e você tenta colocar nas mãos de Deus, <strong>mas não sabe como fazer isso de verdade.</strong></p>
+      </li>
+      <li class="dor-item">
+        <div class="dor-dot"></div>
+        <p class="dor-text">Você já se afastou da fé — ou está afastado agora — e <strong>sente uma saudade que não sabe nomear.</strong></p>
+      </li>
+      <li class="dor-item">
+        <div class="dor-dot"></div>
+        <p class="dor-text">Você vê pessoas falando que "Deus falou comigo" e pensa: <strong>"Por que nunca acontece comigo?"</strong></p>
+      </li>
+      <li class="dor-item">
+        <div class="dor-dot"></div>
+        <p class="dor-text">No fundo, você sente que tem um <strong>propósito que ainda não encontrou.</strong> E o tempo passa.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="container">
+    <span class="section-label reveal">Uma história real</span>
+    <h2 class="section-title reveal">Ela também achava que <em>não era capaz.</em></h2>
+    <div class="divider reveal"></div>
+    <p class="story-p reveal">Camila tinha 34 anos quando percebeu que havia passado mais de uma década <strong>pedindo direção a Deus e não sentindo nada</strong>. Ela ia à igreja. Lia a Bíblia de vez em quando. Mas por dentro, havia um vazio — uma sensação de que estava vivendo a vida de outra pessoa.</p>
+    <p class="story-p reveal">A ansiedade bateu à porta de forma séria. Trocou de emprego três vezes, terminou um relacionamento, se mudou de cidade. <strong>Nada preenchia.</strong> Ela pensava que talvez Deus simplesmente não falasse com ela. Que aquilo era para outras pessoas.</p>
+    <p class="story-p reveal">Até o dia em que aprendeu uma coisa simples: <strong>ouvir a voz de Deus não é um dom especial. É uma habilidade que pode ser desenvolvida.</strong> Com prática. Com presença. Com as ferramentas certas.</p>
+    <p class="story-p reveal">Em menos de uma semana, algo mudou. Não foi uma visão dramática. Foi uma clareza quieta. Uma certeza no peito de qual caminho seguir. <strong>Ela finalmente se sentiu guiada.</strong></p>
+    <div class="verse reveal">
+      <p>"As minhas ovelhas ouvem a minha voz, eu as conheço, e elas me seguem."</p>
+      <cite>— João 10:27</cite>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTO -->
+<section id="produto">
+  <div class="container">
+    <div class="produto-card reveal">
+      <div class="produto-icon">✦</div>
+      <span class="section-label">Apresentando</span>
+      <h2 class="section-title" style="margin-bottom:16px;">7 Dias Para Ouvir<br><em>a Voz de Deus</em></h2>
+      <p style="color:var(--text-muted);font-size:1.05rem;max-width:520px;margin:0 auto 28px;">Um desafio espiritual prático e diário que ensina qualquer pessoa — mesmo sem experiência bíblica — a reconhecer, sentir e seguir a voz de Deus na vida real.</p>
+      <p style="color:var(--text-muted);font-size:0.95rem;max-width:480px;margin:0 auto;">Não é um curso complicado. Não é teologia difícil. É um guia direto, simples e transformador. <strong style="color:var(--cream);">7 dias. 7 práticas. Uma vida diferente.</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 DIAS -->
+<section id="dias">
+  <div class="container">
+    <span class="section-label reveal">O que você vai receber</span>
+    <h2 class="section-title reveal">Os 7 dias que vão <em>mudar sua percepção</em></h2>
+    <div class="divider reveal"></div>
+    <div class="days-grid">
+      <div class="day-card">
+        <span class="day-num">DIA 01</span>
+        <p class="day-title">O Silêncio que Fala</p>
+        <p class="day-desc">Por que você não consegue ouvir — e o que está bloqueando a conexão.</p>
+      </div>
+      <div class="day-card">
+        <span class="day-num">DIA 02</span>
+        <p class="day-title">As 3 Formas de Deus Falar</p>
+        <p class="day-desc">Como reconhecer a voz de Deus no dia a dia — sem precisar de um milagre.</p>
+      </div>
+      <div class="day-card">
+        <span class="day-num">DIA 03</span>
+        <p class="day-title">Limpando o Ruído Interior</p>
+        <p class="day-desc">Como silenciar a ansiedade e criar espaço para ouvir com clareza.</p>
+      </div>
+      <div class="day-card">
+        <span class="day-num">DIA 04</span>
+        <p class="day-title">Orando de um Jeito que Funciona</p>
+        <p class="day-desc">A oração que abre o canal — simples, poderosa e acessível para todos.</p>
+      </div>
+      <div class="day-card">
+        <span class="day-num">DIA 05</span>
+        <p class="day-title">Os Sinais que Você Ignorava</p>
+        <p class="day-desc">Aprenda a ler as confirmações de Deus que já estavam na sua vida.</p>
+      </div>
+      <div class="day-card">
+        <span class="day-num">DIA 06</span>
+        <p class="day-title">Direção Para Cada Decisão</p>
+        <p class="day-desc">Como tomar decisões com paz — sentindo que está sendo guiado, não adivinhando.</p>
+      </div>
+      <div class="day-card">
+        <span class="day-num">DIA 07</span>
+        <p class="day-title">O Chamado da Sua Vida</p>
+        <p class="day-desc">Conecte propósito, direção e fé em um único passo que muda tudo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM / NÃO É -->
+<section id="paraquem" style="background:var(--dark2);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;" class="reveal">
+      <div>
+        <span class="section-label">Para quem é</span>
+        <h3 class="section-title" style="font-size:1.5rem;">Esse desafio <em>é para você</em> se…</h3>
+        <ul class="check-list">
+          <li class="check-item"><span class="check-icon">✦</span>Você sente que perdeu a direção da sua vida</li>
+          <li class="check-item"><span class="check-icon">✦</span>A ansiedade está maior do que a sua paz</li>
+          <li class="check-item"><span class="check-icon">✦</span>Você quer se reconectar com Deus de forma real</li>
+          <li class="check-item"><span class="check-icon">✦</span>Você acredita que tem um propósito, mas não sabe qual</li>
+          <li class="check-item"><span class="check-icon">✦</span>Você quer uma espiritualidade prática, não apenas teórica</li>
+        </ul>
+      </div>
+      <div>
+        <span class="section-label">Para quem não é</span>
+        <h3 class="section-title" style="font-size:1.5rem;">Não é para você <em>se…</em></h3>
+        <ul class="check-list">
+          <li class="check-item"><span class="x-icon">✕</span>Você busca conteúdo teológico avançado e acadêmico</li>
+          <li class="check-item"><span class="x-icon">✕</span>Não está disposto a praticar nenhum dos 7 dias</li>
+          <li class="check-item"><span class="x-icon">✕</span>Quer uma solução mágica sem nenhum comprometimento</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGÊNCIA -->
+<section id="urgencia">
+  <div class="container reveal" style="text-align:center;">
+    <span class="section-label">Oferta por tempo limitado</span>
+    <h2 class="section-title">O preço de lançamento <em>termina em breve.</em></h2>
+    <div class="verse" style="max-width:440px;margin:20px auto;text-align:center;border-left:none;border:1px solid rgba(201,168,76,0.2);">
+      <p>"Eis que estou à porta e bato; se alguém ouvir a minha voz, eu entrarei."</p>
+      <cite>— Apocalipse 3:20</cite>
+    </div>
+    <div class="timer-box">
+      <div class="timer-unit"><span class="timer-num" id="t-h">23</span><span class="timer-label">horas</span></div>
+      <span class="timer-sep">:</span>
+      <div class="timer-unit"><span class="timer-num" id="t-m">47</span><span class="timer-label">minutos</span></div>
+      <span class="timer-sep">:</span>
+      <div class="timer-unit"><span class="timer-num" id="t-s">00</span><span class="timer-label">segundos</span></div>
+    </div>
+    <p style="color:var(--text-dim);font-size:0.9rem;">Após esse período, o valor volta ao preço original.</p>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="oferta">
+  <div class="container" style="text-align:center;">
+    <span class="section-label reveal">Sua transformação começa aqui</span>
+    <h2 class="section-title reveal">Tudo isso por <em>menos do que um café</em> por dia.</h2>
+    <div class="divider reveal" style="margin:20px auto;"></div>
+    <div class="reveal">
+      <p class="price-old">De R$197,00</p>
+      <p class="price-main"><sup>R$</sup>37</p>
+      <p class="price-note">ou 12x de R$3,72 • Acesso imediato e vitalício</p>
+    </div>
+    <div class="bonus-list reveal" style="max-width:540px;margin:32px auto 0;">
+      <div class="bonus-item">
+        <span class="bonus-badge">Bônus 1</span>
+        <div class="bonus-text"><strong>Guia de Oração em 5 Minutos</strong><span>Para dias corridos. Prático, rápido e poderoso.</span></div>
+      </div>
+      <div class="bonus-item">
+        <span class="bonus-badge">Bônus 2</span>
+        <div class="bonus-text"><strong>Diário do Propósito</strong><span>30 perguntas para você descobrir seu chamado.</span></div>
+      </div>
+      <div class="bonus-item">
+        <span class="bonus-badge">Bônus 3</span>
+        <div class="bonus-text"><strong>Comunidade no WhatsApp</strong><span>Suporte, orações e caminhada em grupo.</span></div>
+      </div>
+    </div>
+    <div style="margin-top:40px;" class="reveal">
+      <a href="#" class="btn-cta" style="font-size:1.1rem;padding:20px 56px;">Quero meus 7 dias agora →</a>
+      <span class="btn-small-note">🔒 Compra segura · Acesso em minutos · Satisfação garantida</span>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section id="garantia">
+  <div class="container">
+    <div class="garantia-box reveal">
+      <span class="garantia-icon">🛡️</span>
+      <span class="section-label">Sem risco para você</span>
+      <h2 class="section-title" style="font-size:1.8rem;">Garantia incondicional<br><em>de 7 dias.</em></h2>
+      <div class="divider" style="margin:20px auto;"></div>
+      <p style="color:var(--text-muted);font-size:0.95rem;max-width:420px;margin:0 auto;">Se você completar os 7 dias e sentir que não valeu a pena — por qualquer motivo — basta nos enviar uma mensagem e devolvemos cada centavo. Sem burocracia, sem perguntas. Sua fé e sua paz valem mais do que qualquer valor.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <span class="section-label reveal">Dúvidas frequentes</span>
+    <h2 class="section-title reveal">Ainda tem <em>alguma dúvida?</em></h2>
+    <div class="divider reveal"></div>
+    <div style="margin-top:16px;">
+      <div class="faq-item reveal">
+        <button class="faq-q">Não tenho muito tempo. Conseguirei acompanhar? <span class="faq-arrow">↓</span></button>
+        <div class="faq-a">Sim! Cada dia tem práticas de 10 a 20 minutos. Pensado para funcionar mesmo na rotina mais cheia. Você pode fazer no café da manhã, no almoço ou antes de dormir.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Preciso ter conhecimento bíblico para participar? <span class="faq-arrow">↓</span></button>
+        <div class="faq-a">Não precisa de nenhum conhecimento prévio. O desafio foi criado para pessoas comuns — seja você um cristão há anos ou alguém que está voltando à fé agora. Tudo começa do zero.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Já tentei me conectar espiritualmente antes e não funcionou. <span class="faq-arrow">↓</span></button>
+        <div class="faq-a">Isso é mais comum do que você imagina. A maioria das pessoas nunca aprendeu como ouvir de forma prática. Aqui você vai aprender ferramentas concretas — não apenas conceitos. É diferente do que você já tentou.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Esse conteúdo é de alguma denominação específica? <span class="faq-arrow">↓</span></button>
+        <div class="faq-a">Não. O desafio é baseado nos princípios bíblicos que transcendem denominações. Ele funciona para evangélicos, católicos, carismáticos ou qualquer pessoa que acredita na Palavra de Deus.</div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">E se eu não gostar? Como funciona a garantia? <span class="faq-arrow">↓</span></button>
+        <div class="faq-a">Você tem 7 dias de garantia total. Se por qualquer motivo não ficar satisfeito, basta nos enviar uma mensagem e devolvemos 100% do valor. Simples assim. Nenhuma pergunta.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="ctafinal">
+  <div class="container" style="position:relative;z-index:1;text-align:center;">
+    <div class="stars reveal">⭐⭐⭐⭐⭐</div>
+    <p style="color:var(--text-dim);font-size:0.85rem;margin-bottom:48px;" class="reveal">+1.200 pessoas já encontraram direção</p>
+    <h2 class="section-title reveal" style="font-size:clamp(1.8rem,4vw,3rem);">Você não precisa continuar<br><em>ouvindo silêncio.</em></h2>
+    <p style="color:var(--text-muted);max-width:500px;margin:20px auto 48px;font-size:1.05rem;" class="reveal">A voz de Deus sempre esteve disponível para você. O que faltava era aprender a ouvir. Esse é o momento.</p>
+    <div class="reveal">
+      <a href="#" class="btn-cta" style="font-size:1.15rem;padding:22px 60px;">Começar minha jornada agora →</a>
+      <span class="btn-small-note">✦ R$37 · Garantia de 7 dias · Acesso imediato ✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="sticky">
+  <div class="sticky-text">
+    <strong>7 Dias Para Ouvir a Voz de Deus</strong>
+    Por apenas R$37 com garantia total
+  </div>
+  <button class="btn-sticky" onclick="document.getElementById('oferta').scrollIntoView({behavior:'smooth'})">Quero agora →</button>
+</div>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal, .dor-item, .day-card');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), e.target.dataset.delay || 0);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach((el, i) => { el.dataset.delay = (i % 4) * 80; observer.observe(el); });
+
+// Sticky bar
+const heroEl = document.getElementById('hero');
+window.addEventListener('scroll', () => {
+  const past = window.scrollY > heroEl.offsetHeight * 0.7;
+  document.getElementById('sticky').classList.toggle('show', past);
+});
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  });
+});
+
+// Timer
+function startTimer() {
+  let h = 23, m = 47, s = 59;
+  const saved = sessionStorage.getItem('timer7dias');
+  if (saved) { const d = JSON.parse(saved); h=d.h; m=d.m; s=d.s; }
+  const tick = () => {
+    s--;
+    if (s < 0) { s=59; m--; }
+    if (m < 0) { m=59; h--; }
+    if (h < 0) { h=0; m=0; s=0; }
+    document.getElementById('t-h').textContent = String(h).padStart(2,'0');
+    document.getElementById('t-m').textContent = String(m).padStart(2,'0');
+    document.getElementById('t-s').textContent = String(s).padStart(2,'0');
+    sessionStorage.setItem('timer7dias', JSON.stringify({h,m,s}));
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+startTimer();
+</script>
+</body>
+</html>
